@@ -1,0 +1,55 @@
+spring:
+  datasource:
+    driver-class-name: ${SENTINEL_METRICS_DRIVER:com.taosdata.jdbc.TSDBDriver}
+    url: ${SENTINEL_METRICS_JDBC_URL:jdbc:TAOS://${DB_URL:127.0.0.1}:6030/${DB_NAME:sentinel_metric}}
+    username: ${SENTINEL_METRICS_USERNAME:${DB_USERNAME:root}}
+    password: ${SENTINEL_METRICS_PASSWORD:${DB_PASSWORD:taosdata}}
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-idle: 20
+      max-active: 20
+      max-wait: 60000
+      validation-query: ${SENTINEL_METRICS_VALIDATION_QUERY:select server_status();}
+      validation-query-timeout: 5000
+      test-on-borrow: ${DB_TEST_ON_BORROW:false}
+      test-on-return: false
+      test-while-idle: true
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 600000
+      max-evictable-idle-time-millis: 900000
+auth:
+  filter:
+    exclude-urls: /,/auth/login,/auth/logout,/registry/machine,/version
+    exclude-url-suffixes: htm,html,js,css,map,ico,ttf,woff,png
+  username: ${SENTINEL_USERNAME:sentinel}
+  password: ${SENTINEL_PASSWORD:sentinel}
+server:
+  servlet:
+    encoding:
+      force: true
+      charset: utf-8
+      enabled: true
+    session:
+      cookie:
+        name: sentinel_dashboard_cookie
+logging:
+  level:
+    org:
+      springframework:
+        web: INFO
+    com:
+      taosdata:
+        jdbc:
+          springbootdemo:
+            dao: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n'
+sentinel:
+  dashboard:
+    version: @project.version@
+    metrics:
+      backend: ${SENTINEL_METRICS_BACKEND:tdengine}
+      iotdb:
+        database: ${SENTINEL_METRICS_DATABASE:sentinel_metric}
+        table: ${SENTINEL_METRICS_TABLE:sentinel_metric}
