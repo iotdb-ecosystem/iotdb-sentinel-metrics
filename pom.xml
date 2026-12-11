@@ -223,6 +223,15 @@
                     <skip>true</skip>
                 </configuration>
             </plugin>
+            <!-- system-rules 1.16.1 reflects into java.util to set environment variables,
+                 which JDK 16+ refuses unless the module is opened explicitly. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                </configuration>
+            </plugin>
         </plugins>
 
         <resources>
