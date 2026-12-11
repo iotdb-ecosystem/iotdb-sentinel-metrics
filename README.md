@@ -38,3 +38,7 @@ An optional remote round-trip test runs when `IOTDB_TEST_JDBC_URL` is set:
 ```sh
 mvn -Dtest=IoTDBMetricsRepositoryRemoteSmokeTest test
 ```
+
+## Provenance
+
+This project is the Apache IoTDB counterpart of [`wenhao/sentinel-dashboard-tdengine`](https://github.com/wenhao/sentinel-dashboard-tdengine), a TDengine platform component integration. The upstream repository publishes no reusable license, so this is an independent implementation written for Apache IoTDB and referenced for scope and behaviour only; no upstream code is included.
