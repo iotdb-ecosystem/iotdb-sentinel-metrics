@@ -3,7 +3,7 @@
 set -e
 set -x
 
-JAVA_OPTS=${JAVA_OPTS:-"-Djava.lib.path=/opt/TDengine-client-2.1.3.2/driver"}
+JAVA_OPTS=${JAVA_OPTS:-}
 
 SENTINEL_OPTS=${SENTINEL_OPTS:-"-Dproject.name=sentinel-dashboard -Dcsp.sentinel.log.output.type=console"}
 
