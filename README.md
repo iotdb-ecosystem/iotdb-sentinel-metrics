@@ -41,4 +41,4 @@ mvn -Dtest=IoTDBMetricsRepositoryRemoteSmokeTest test
 
 ## Provenance
 
-This project is the Apache IoTDB counterpart of [`wenhao/sentinel-dashboard-tdengine`](https://github.com/wenhao/sentinel-dashboard-tdengine), a TDengine platform component integration. The upstream repository publishes no reusable license, so this is an independent implementation written for Apache IoTDB and referenced for scope and behaviour only; no upstream code is included.
+This project is an independent implementation written for Apache IoTDB. Its feature scope and behaviour were referenced from a comparable metrics-storage integration built for another time-series platform; that upstream repository publishes no reusable license, so no upstream code is included.

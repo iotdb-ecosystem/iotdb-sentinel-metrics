@@ -81,4 +81,4 @@ java -Dserver.port=8080 \
 
 ## 上游来源
 
-本项目是 [`wenhao/sentinel-dashboard-tdengine`](https://github.com/wenhao/sentinel-dashboard-tdengine) 的 Apache IoTDB 对应实现，该上游是面向 TDengine 的可观测集成。上游仓未声明可复用的开源协议，因此本项目是面向 Apache IoTDB 独立编写的实现，仅参考上游的功能范围与行为，不含上游代码。
+本项目是面向 Apache IoTDB 独立编写的实现，功能范围与行为参考了另一个时序数据库平台上的同类可观测集成。该上游仓未声明可复用的开源协议，因此本项目不含上游代码，仅参考其功能范围与行为。
