@@ -1,9 +1,10 @@
-FROM openjdk:8-jdk-alpine
+# iotdb-jdbc 2.0.11 is compiled for Java 17 (class file major 61), so the runtime must be 17+.
+FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /opt
 
 RUN adduser -S sentinel && \
-    apk add --no-cache tzdata && \
+    apk add --no-cache tzdata curl && \
     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
     echo "Asia/Shanghai" >  /etc/timezone && \
     rm -rf /var/cache/apk/* && \
